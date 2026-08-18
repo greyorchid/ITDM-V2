@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blinded BBC Digital Media Initiative pilot for calibrating the Intact Transformation Diagnostic Model v0.2.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>BBC DMI Pilot | ITDM v0.2</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to assessment</a>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Intact Prolink | ITDM v0.2 calibration</p>
+      <h1>BBC DMI blinded pilot</h1>
+    </div>
+    <div class="timer-panel" aria-live="polite">
+      <span id="timerLabel">Not started</span>
+      <strong id="timer">90:00</strong>
+      <span id="saveState">Saved locally</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Pilot navigation">
+      <div class="case-badge">
+        <span>Diagnostic cutoff</span>
+        <strong>15 February 2011</strong>
+      </div>
+      <nav>
+        <button class="nav-button active" data-target="setup">1. Setup</button>
+        <button class="nav-button" data-target="evidence">2. Evidence</button>
+        <button class="nav-button" data-target="rubric">3. 16 elements</button>
+        <button class="nav-button" data-target="eci">4. Evidence confidence</button>
+        <button class="nav-button" data-target="prediction">5. Prediction</button>
+        <button class="nav-button" data-target="submit">6. Lock and export</button>
+      </nav>
+      <div class="progress-block">
+        <label for="completion">Completion</label>
+        <progress id="completion" max="100" value="0">0%</progress>
+        <span id="completionText">0 of 16 elements scored</span>
+      </div>
+      <div class="round-indicator">
+        <span>Current evidence round</span>
+        <strong id="roundLabel">Round 1</strong>
+      </div>
+      <p class="privacy-note">All working data stays in this browser until you export it.</p>
+    </aside>
+
+    <main id="main">
+      <section id="setup" class="panel active-panel" tabindex="-1">
+        <p class="eyebrow">Assessor setup</p>
+        <h2>Start a controlled 90-minute assessment</h2>
+        <div class="notice warning">
+          <strong>Blind-test rule</strong>
+          <p>Do not search for later BBC DMI information or inspect the private facilitator package before locking your final submission.</p>
+        </div>
+        <div class="form-grid two">
+          <label>Assessor code
+            <input id="assessorCode" autocomplete="off" placeholder="Example: A01">
+          </label>
+          <label>Assessor role
+            <select id="assessorRole">
+              <option value="">Select role</option>
+              <option>Transformation and governance</option>
+              <option>Benefits, data, and controls</option>
+              <option>Operations and service design</option>
+              <option>Independent multidisciplinary reviewer</option>
+            </select>
+          </label>
+          <label>Prior familiarity with BBC DMI
+            <select id="priorFamiliarity">
+              <option value="none">None</option>
+              <option value="limited">Limited</option>
+              <option value="moderate">Moderate</option>
+              <option value="high">High, outcome already known</option>
+            </select>
+          </label>
+          <label>Experience with transformation assessments
+            <select id="experience">
+              <option value="">Select experience</option>
+              <option value="0-2">0 to 2 years</option>
+              <option value="3-7">3 to 7 years</option>
+              <option value="8-15">8 to 15 years</option>
+              <option value="16+">16 or more years</option>
+            </select>
+          </label>
+        </div>
+        <label class="check-row">
+          <input id="blindAgreement" type="checkbox">
+          <span>I will use only the evidence supplied in this pilot until I lock my submission.</span>
+        </label>
+        <div class="button-row">
+          <button id="startButton" class="button primary">Start assessment</button>
+          <button id="resetButton" class="button danger ghost">Reset local assessment</button>
+        </div>
+        <div class="method-note">
+          <h3>Assessment discipline</h3>
+          <ul id="caseInstructions"></ul>
+        </div>
+      </section>
+
+      <section id="evidence" class="panel" tabindex="-1">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Evidence register</p>
+            <h2>Review claims before scoring</h2>
+          </div>
+          <div class="filter-row">
+            <label>Filter by element
+              <select id="evidenceFilter"><option value="all">All elements</option></select>
+            </label>
+          </div>
+        </div>
+        <div class="notice neutral">
+          <strong id="evidenceRoundTitle">Round 1 evidence</strong>
+          <p id="evidenceRoundDescription">Evidence available at the baseline diagnostic cutoff. Later case information is withheld.</p>
+        </div>
+        <div id="evidenceCards" class="evidence-grid"></div>
+        <div id="round2Locked" class="locked-block">
+          <strong>Contradiction release locked</strong>
+          <p>Complete all 16 element scores and all six ECI dimensions, then lock Round 1.</p>
+          <button id="lockRound1" class="button secondary">Lock Round 1 and release contradictions</button>
+        </div>
+      </section>
+
+      <section id="rubric" class="panel" tabindex="-1">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ITDM v0.2 rubric</p>
+            <h2>Score all 16 elements</h2>
+          </div>
+          <div class="legend"><span>0</span> absent or unsupported <span>5</span> adaptive and embedded</div>
+        </div>
+        <div class="notice neutral">
+          <strong>Scoring rule</strong>
+          <p>Select the highest anchor fully supported by the supplied evidence. Record missing evidence separately from low maturity.</p>
+        </div>
+        <div id="rubricCards"></div>
+      </section>
+
+      <section id="eci" class="panel" tabindex="-1">
+        <p class="eyebrow">Evidence Confidence Index</p>
+        <h2>Score evidence quality independently</h2>
+        <div class="notice warning">
+          <strong>Decoupling test</strong>
+          <p>Contradictory or withheld evidence should affect ECI. Change capability scores only where the new evidence materially changes the maturity judgment.</p>
+        </div>
+        <div id="eciCards" class="eci-grid"></div>
+        <div class="score-summary">
+          <span>Current ECI</span>
+          <strong id="eciScore">Not complete</strong>
+        </div>
+        <label>ECI rationale
+          <textarea id="eciRationale" rows="5" placeholder="Explain the most important confidence limits and contradictions."></textarea>
+        </label>
+      </section>
+
+      <section id="prediction" class="panel" tabindex="-1">
+        <p class="eyebrow">Pre-outcome judgment</p>
+        <h2>Predict the likely result</h2>
+        <div class="form-grid two">
+          <label>Likely outcome
+            <select id="outcomePrediction"><option value="">Select one</option></select>
+          </label>
+          <label>Prediction confidence
+            <span class="range-output"><output id="predictionConfidenceOutput">50</output>%</span>
+            <input id="predictionConfidence" type="range" min="0" max="100" value="50">
+          </label>
+        </div>
+        <fieldset>
+          <legend>Select exactly three primary diagnostic drivers</legend>
+          <div id="driverChoices" class="driver-grid"></div>
+        </fieldset>
+        <label>Prediction rationale
+          <textarea id="predictionRationale" rows="6" placeholder="Explain how the evidence supports the predicted result without relying on later outcomes."></textarea>
+        </label>
+      </section>
+
+      <section id="submit" class="panel" tabindex="-1">
+        <p class="eyebrow">Submission</p>
+        <h2>Validate, lock, and export</h2>
+        <div id="validationSummary" class="notice neutral">
+          <strong>Assessment incomplete</strong>
+          <p>Complete the required fields to enable final locking.</p>
+        </div>
+        <div class="summary-grid">
+          <div><span>Elapsed time</span><strong id="elapsedSummary">00:00</strong></div>
+          <div><span>Elements scored</span><strong id="scoredSummary">0 / 16</strong></div>
+          <div><span>ECI</span><strong id="eciSummary">Incomplete</strong></div>
+          <div><span>Wording flags</span><strong id="wordingSummary">0</strong></div>
+        </div>
+        <label class="check-row">
+          <input id="finalDeclaration" type="checkbox">
+          <span>I confirm that these judgments were completed independently using only the supplied pilot evidence.</span>
+        </label>
+        <div class="button-row">
+          <button id="exportDraft" class="button secondary">Export draft JSON</button>
+          <button id="lockFinal" class="button primary">Lock final submission</button>
+          <button id="exportFinal" class="button primary" disabled>Export locked result</button>
+          <button class="button ghost" onclick="window.print()">Print assessment</button>
+        </div>
+        <p class="small">Give the exported JSON file to the facilitator. Do not exchange scores with the second assessor before both results are locked.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>ITDM v0.2 research pilot</span>
+    <a href="compare.html">Compare two locked assessments</a>
+    <a href="facilitator.html">Facilitator outcome review</a>
+  </footer>
+
+  <script src="data/rubric-data.js"></script>
+  <script src="data/case-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

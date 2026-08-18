@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Compare Assessors | BBC DMI ITDM Pilot</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">ITDM v0.2 calibration</p><h1>Assessor agreement review</h1></div>
+  </header>
+  <main>
+    <section class="panel active-panel">
+      <div class="notice warning"><strong>Independence control</strong><p>Open this page only after both assessors have locked and exported their results.</p></div>
+      <div class="upload-grid">
+        <label class="upload-box">Assessor A locked JSON<input id="fileA" type="file" accept="application/json,.json"></label>
+        <label class="upload-box">Assessor B locked JSON<input id="fileB" type="file" accept="application/json,.json"></label>
+      </div>
+      <div class="button-row"><button id="compareButton" class="button primary">Compare assessments</button><a class="button ghost" href="index.html">Return to assessment</a></div>
+      <div id="comparisonResults" class="hidden" aria-live="polite">
+        <h2>Agreement results</h2>
+        <div id="metricCards" class="metric-cards"></div>
+        <div id="agreementNotice" class="notice neutral"></div>
+        <h2>Element-level differences</h2>
+        <div class="table-wrap"><table class="results-table"><thead><tr><th>Element</th><th>A</th><th>B</th><th>Gap</th><th>Evidence status</th><th>Wording signal</th></tr></thead><tbody id="differenceRows"></tbody></table></div>
+        <h2>Contradiction sensitivity</h2>
+        <div id="sensitivityResults"></div>
+        <h2>Rubric repair queue</h2>
+        <div id="repairQueue"></div>
+        <div class="button-row"><button class="button ghost" onclick="window.print()">Print comparison</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>ITDM v0.2 research pilot</span><a href="facilitator.html">Facilitator outcome review</a></footer>
+  <script src="data/rubric-data.js"></script>
+  <script src="assets/compare.js"></script>
+</body>
+</html>

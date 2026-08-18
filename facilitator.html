@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Facilitator Review | BBC DMI ITDM Pilot</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar"><div><p class="eyebrow">ITDM v0.2 calibration</p><h1>Facilitator outcome review</h1></div></header>
+  <main>
+    <section class="panel active-panel">
+      <div class="notice warning"><strong>Outcome key required</strong><p>No outcome evidence is embedded in this hosted page. Import the private facilitator key only after both assessments are locked.</p></div>
+      <div class="upload-grid">
+        <label class="upload-box">Private outcome key<input id="outcomeKey" type="file" accept="application/json,.json"></label>
+        <label class="upload-box">Assessor A locked JSON<input id="resultA" type="file" accept="application/json,.json"></label>
+        <label class="upload-box">Assessor B locked JSON<input id="resultB" type="file" accept="application/json,.json"></label>
+      </div>
+      <div class="button-row"><button id="reviewButton" class="button primary">Reveal and evaluate outcome</button><a class="button ghost" href="compare.html">Agreement review</a></div>
+      <div id="outcomeResults" class="hidden" aria-live="polite">
+        <h2>Historical outcome</h2>
+        <div id="outcomeSummary" class="notice error"></div>
+        <div id="outcomeMetrics" class="metric-cards"></div>
+        <h2>Diagnostic-driver match</h2>
+        <div id="driverResults"></div>
+        <h2>Rubric decisions</h2>
+        <div id="decisionResults"></div>
+        <div class="button-row"><button class="button ghost" onclick="window.print()">Print outcome review</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>ITDM v0.2 research pilot</span><a href="index.html">Assessment</a></footer>
+  <script src="data/rubric-data.js"></script>
+  <script src="assets/facilitator.js"></script>
+</body>
+</html>
